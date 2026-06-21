@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Söögimaja Toomas — Kuressaare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soot: #1F1A14;
+    --paper: #F2E9D8;
+    --mustard: #D4A12C;
+    --rust: #A8462E;
+    --paper-deep: #E8DBC0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--soot);
+    font-family: 'Archivo', sans-serif;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--soot);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+  }
+  .logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px;
+    color: var(--paper);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .nav-links a { color: var(--paper); opacity: 0.7; }
+  .nav-links a:hover { opacity: 1; color: var(--mustard); }
+  .nav-cta {
+    background: var(--mustard);
+    color: var(--soot);
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* HERO — signature: a stamped "menu ticket" corner element */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 72px;
+    background: var(--soot);
+    color: var(--paper);
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .stamp {
+    display: inline-block;
+    border: 2px solid var(--mustard);
+    color: var(--mustard);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6.2vw, 72px);
+    line-height: 1.02;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--mustard); }
+  .hero p {
+    font-size: 17px;
+    opacity: 0.75;
+    max-width: 420px;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--mustard);
+    color: var(--soot);
+    padding: 16px 30px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--rust); color: var(--paper); }
+  .btn-text {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--mustard);
+    padding-bottom: 4px;
+  }
+  .hero-visual {
+    aspect-ratio: 3/4;
+    background: linear-gradient(150deg, var(--rust), var(--soot) 130%);
+    position: relative;
+    border: 3px solid var(--mustard);
+  }
+  .ticket {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    background: var(--paper);
+    color: var(--soot);
+    padding: 16px 20px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 var(--mustard);
+    transform: rotate(2deg);
+  }
+  .ticket span {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    text-transform: none;
+    font-size: 12px;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { aspect-ratio: 16/10; order: -1; margin-bottom: 20px; }
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  /* MENU — signature element, looks like a chalkboard ticket strip */
+  .menu-section { padding: 110px 0; }
+  .menu-section h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    max-width: 540px;
+    margin-bottom: 48px;
+  }
+  .menu-board {
+    background: var(--soot);
+    color: var(--paper);
+    padding: 48px 44px;
+    position: relative;
+  }
+  .menu-board::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px; right: 16px; bottom: 16px;
+    border: 1px dashed rgba(242,233,216,0.25);
+    pointer-events: none;
+  }
+  .menu-cat {
+    font-family: 'Archivo Black', sans-serif;
+    color: var(--mustard);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    margin-top: 36px;
+  }
+  .menu-cat:first-child { margin-top: 0; }
+  .menu-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(242,233,216,0.2);
+  }
+  .menu-row .item-name { font-weight: 500; }
+  .menu-row .item-desc {
+    display: block;
+    font-size: 12.5px;
+    opacity: 0.55;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .menu-row .price {
+    font-family: 'Archivo Black', sans-serif;
+    color: var(--mustard);
+    white-space: nowrap;
+  }
+
+  /* STORY */
+  .story { padding: 100px 0; background: var(--paper-deep); }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .story h2 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 18px; }
+  .story p { opacity: 0.75; margin-bottom: 14px; font-size: 16px; }
+  .story-photo {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--mustard), var(--paper-deep) 140%);
+    border: 3px solid var(--soot);
+  }
+  @media (max-width: 760px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .story-photo { order: -1; }
+  }
+
+  /* INFO STRIP */
+  .info-strip {
+    background: var(--rust);
+    color: var(--paper);
+    padding: 64px 0;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .info-grid div strong {
+    display: block;
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--mustard);
+  }
+  .info-grid div p { opacity: 0.9; font-size: 15px; }
+  @media (max-width: 760px) { .info-grid { grid-template-columns: 1fr; } }
+
+  /* CONTACT */
+  .contact { padding: 100px 0 110px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .contact h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 18px; }
+  .contact p { opacity: 0.75; margin-bottom: 24px; font-size: 16px; }
+  .map-placeholder {
+    background: var(--soot);
+    color: var(--paper);
+    opacity: 0.5;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border: 3px solid var(--soot);
+  }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  footer {
+    background: var(--soot);
+    color: var(--paper);
+    opacity: 0.55;
+    text-align: center;
+    font-size: 13px;
+    padding: 24px 0 40px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Toomas</div>
+    <div class="nav-links">
+      <a href="#menu">Menüü</a>
+      <a href="#lugu">Lugu</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="nav-cta">Broneeri laud</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="stamp">Avatud 2009. aastast</div>
+      <h1>Kodune toit. <span class="accent">Ausad</span> hinnad.<br>Sama köök, iga päev.</h1>
+      <p>Söögimaja Toomas teeb sööki nii, nagu vanaema tegi — lihtsalt, hoolega, ilma kiirustamata.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Broneeri laud</a>
+        <a href="#menu" class="btn-text">Vaata menüüd</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ticket">
+        Lõuna 11–15
+        <span>Kohtu tn 7, Kuressaare</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-label">Menüü</div>
+    <h2>Vähem valikut, rohkem hoolt — kõik valmib samal päeval.</h2>
+    <div class="menu-board">
+      <div class="menu-cat">Supid</div>
+      <div class="menu-row">
+        <div class="item-name">Hapukapsasupp<span class="item-desc">sealiha, koor, rukkileib kõrvale</span></div>
+        <div class="price">€4.50</div>
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Kalasupp<span class="item-desc">päevapüük, koor</span></div>
+        <div class="price">€5.50</div>
+      </div>
+
+      <div class="menu-cat">Pearoad</div>
+      <div class="menu-row">
+        <div class="item-name">Sealihakarbonaad<span class="item-desc">küpsetatud kartul, hapukapsas</span></div>
+        <div class="price">€9.50</div>
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Vasikamaksa praad<span class="item-desc">sibul, kartulipuder</span></div>
+        <div class="price">€10.50</div>
+      </div>
+      <div class="menu-row">
+        <div class="item-name">Ahjukala<span class="item-desc">päevapüük, aurutatud köögiviljad</span></div>
+        <div class="price">€11.00</div>
+      </div>
+
+      <div class="menu-cat">Magustoit</div>
+      <div class="menu-row">
+        <div class="item-name">Kohuke kodujuustust<span class="item-desc">marjakaste</span></div>
+        <div class="price">€3.50</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="lugu">
+  <div class="wrap story-grid">
+    <div>
+      <div class="section-label">Meie lugu</div>
+      <h2>15 aastat sama köök, sama tänav.</h2>
+      <p>Söögimaja Toomas avati 2009. aastal kolme lauaga. Täna on meil kümme, aga köök on jäänud sama lihtsaks — kohalik liha, kohalik kala, vähe nippe.</p>
+      <p>Tuled tühja kõhuga, lähed täis kõhuga. Rohkem ei lubagi.</p>
+    </div>
+    <div class="story-photo"></div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="wrap info-grid">
+    <div>
+      <strong>Lahtiolekuajad</strong>
+      <p>E–R 11.00–20.00<br>L–P 12.00–18.00</p>
+    </div>
+    <div>
+      <strong>Asukoht</strong>
+      <p>Kohtu tn 7<br>Kuressaare, Saaremaa</p>
+    </div>
+    <div>
+      <strong>Broneerimine</strong>
+      <p>+372 5555 6789<br>Vastame tunni jooksul</p>
+    </div>
+  </div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-label">Kontakt</div>
+      <h2>Tule läbi, või helista ette.</h2>
+      <p>Lõunaajal (12–14) on laudu vähem — helista ette, et kindlasti kohta saada.</p>
+    </div>
+    <div class="map-placeholder">Kaart — Kohtu tn 7, Kuressaare</div>
+  </div>
+</section>
+
+<footer>
+  Söögimaja Toomas · Näidisveebileht
+</footer>
+
+</body>
+</html>
